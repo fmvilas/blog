@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Nav } from "@/components/Nav";
 import { CountdownPill, DeadlineBar } from "@/components/DeadlineBar";
+import { Testimonials } from "@/components/Testimonials";
 import { COHORT, PRICE, SEATS_LEFT_LABEL, STARTS_LONG } from "@/lib/deadline";
 
 const CHECKOUT_URL = "https://fmvilas.kit.com/products/unrejectable";
@@ -1005,6 +1006,9 @@ export default function Unrejectable() {
             </div>
           </div>
         </section>
+
+        {/* ── Cohort 01, in their words ────────────────────────────── */}
+        <Testimonials />
 
         {/* ── Author ───────────────────────────────────────────────── */}
         <section
