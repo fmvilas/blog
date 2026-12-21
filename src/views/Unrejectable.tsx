@@ -162,6 +162,38 @@ const JuanVideo = () => {
   );
 };
 
+/**
+ * Hosted on the site, not on YouTube. preload="none" keeps the browser from
+ * fetching any of the video until someone presses play; only the poster loads.
+ */
+const SamirVideo = () => (
+  <div style={{ position: 'relative', aspectRatio: '16 / 9', background: '#000', border: '4px solid #fff7eb', boxShadow: '8px 8px 0 #ec288c' }}>
+    <video
+      controls
+      playsInline
+      preload="none"
+      poster={`${ASSETS}/samir-amzani-poster.jpg`}
+      aria-label="Samir Amzani talks about Unrejectable"
+      style={{ position: 'absolute', inset: '0', display: 'block', width: '100%', height: '100%', objectFit: 'contain' }}
+    >
+      <source src={`${ASSETS}/samir-amzani.mp4`} type="video/mp4" />
+    </video>
+  </div>
+);
+
+/** The pixel portrait, name and role chip under each member's video. */
+const MemberCaption = ({ portrait, name, role }: { portrait: string; name: string; role: string }) => (
+  <div style={{ marginTop: '18px' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      <img src={`${ASSETS}/${portrait}`} alt={`Pixel portrait of ${name}`} width={1008} height={1008} loading="lazy" style={{ flex: '0 0 auto', width: '84px', height: '84px' }} />
+      <div>
+        <h3 style={{ margin: '0 0 6px', fontSize: '18px', color: '#fff7eb' }}>{name}</h3>
+        <p className="sk" style={{ display: 'inline-block', margin: '0', padding: '4px 8px', fontSize: '14px', color: '#0e061c', background: '#40e0e8' }}>{role}</p>
+      </div>
+    </div>
+  </div>
+);
+
 type Problem = { message: string; email: string; suggestion?: string; canKeep?: boolean };
 
 /**
@@ -420,19 +452,16 @@ const Unrejectable = () => {
           <p className="k" style={{ color: '#ff4d8d' }}>Stage 05 // The private community</p>
           <h2 className="h2">You join a private community<br />with the other members.</h2>
           <p className="p" id="community" style={{ maxWidth: '900px', margin: '0 0 44px', fontSize: '19px' }}>The community is a private channel on Commune, inside my newsletter The Weekly Shift. The members are engineers who build things, and in Cohort 01 they were helping each other from week one. One member said his new direction came from another member's feedback, one asked another for a call about a design question, and two gave a third outreach tips without being asked. You keep access to the community for life.</p>
-          <p className="k" style={{ color: '#40e0e8' }}>Cohort 01 // Hear it from a member</p>
-          <div style={{ maxWidth: '640px' }}>
+          <p className="k" style={{ color: '#40e0e8' }}>Cohort 01 // What members say</p>
+          {/* Two columns on a desktop; on a phone they stack, Juan first. */}
+          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 400px), 1fr))', gap: '28px' }}>
             <div>
               <JuanVideo />
-              <div style={{ marginTop: '18px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <img src={`${ASSETS}/juan.png`} alt="Pixel portrait of Juan Viotti" width={1008} height={1008} loading="lazy" style={{ flex: '0 0 auto', width: '84px', height: '84px' }} />
-                  <div>
-                    <h3 style={{ margin: '0 0 6px', fontSize: '18px', color: '#fff7eb' }}>Juan Viotti</h3>
-                    <p className="sk" style={{ display: 'inline-block', margin: '0', padding: '4px 8px', fontSize: '14px', color: '#0e061c', background: '#40e0e8' }}>FOUNDER AT SOURCEMETA</p>
-                  </div>
-                </div>
-              </div>
+              <MemberCaption portrait="juan.png" name="Juan Viotti" role="FOUNDER AT SOURCEMETA" />
+            </div>
+            <div>
+              <SamirVideo />
+              <MemberCaption portrait="samir.png" name="Samir Amzani" role="SR. TECH STAFF AT APIDECK" />
             </div>
           </div>
         </div>
