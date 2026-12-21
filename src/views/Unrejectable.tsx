@@ -20,6 +20,7 @@ import { ASSETS, CALL_URL, CHECKOUT_URL } from '@/lib/unrejectableArcade';
 
 const SAMPLE_URL = '/unrejectable/free/1/send-it';
 const JUAN_VIDEO_ID = 'qMFlyphU7DU';
+const SAMIR_VIDEO_ID = 'O47gi6lWoO0';
 
 /** Commune form "Unrejectable website": tags signups "Interested in Unrejectable" and sends the confirmation email. */
 const SIGNUP_URL = 'https://usecommune.com/f/tbbswd';
@@ -117,19 +118,28 @@ const Quests = () => {
   );
 };
 
+type MemberVideoProps = {
+  /** The YouTube video id. */
+  id: string;
+  title: string;
+  /** File name in public/unrejectable/, and its pixel size. */
+  poster: string;
+  posterWidth: number;
+  posterHeight: number;
+};
+
 /**
  * Poster and play button first. The YouTube player only loads on click, so the
  * page doesn't pull in YouTube until someone wants the video.
  */
-const JuanVideo = () => {
+const MemberVideo = ({ id, title, poster, posterWidth, posterHeight }: MemberVideoProps) => {
   const [playing, setPlaying] = useState(false);
-  const title = 'Juan Viotti on what he got from Unrejectable';
 
   return (
     <div style={{ position: 'relative', aspectRatio: '16 / 9', background: '#000', border: '4px solid #fff7eb', boxShadow: '8px 8px 0 #ec288c' }}>
       {playing ? (
         <iframe
-          src={`https://www.youtube-nocookie.com/embed/${JUAN_VIDEO_ID}?autoplay=1&playsinline=1&rel=0`}
+          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`}
           title={title}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
@@ -139,10 +149,10 @@ const JuanVideo = () => {
       ) : (
         <button type="button" className="play" onClick={() => setPlaying(true)} aria-label={`Play video: ${title}`}>
           <img
-            src={`${ASSETS}/juan-video-poster.png`}
+            src={`${ASSETS}/${poster}`}
             alt=""
-            width={720}
-            height={720}
+            width={posterWidth}
+            height={posterHeight}
             loading="lazy"
             style={{ position: 'absolute', inset: '0', width: '100%', height: '100%', objectFit: 'contain', imageRendering: 'auto' }}
           />
@@ -161,25 +171,6 @@ const JuanVideo = () => {
     </div>
   );
 };
-
-/**
- * Hosted on the site, not on YouTube. preload="none" keeps the browser from
- * fetching any of the video until someone presses play; only the poster loads.
- */
-const SamirVideo = () => (
-  <div style={{ position: 'relative', aspectRatio: '16 / 9', background: '#000', border: '4px solid #fff7eb', boxShadow: '8px 8px 0 #ec288c' }}>
-    <video
-      controls
-      playsInline
-      preload="none"
-      poster={`${ASSETS}/samir-amzani-poster.jpg`}
-      aria-label="Samir Amzani talks about Unrejectable"
-      style={{ position: 'absolute', inset: '0', display: 'block', width: '100%', height: '100%', objectFit: 'contain' }}
-    >
-      <source src={`${ASSETS}/samir-amzani.mp4`} type="video/mp4" />
-    </video>
-  </div>
-);
 
 /** The pixel portrait, name and role chip under each member's video. */
 const MemberCaption = ({ portrait, name, role }: { portrait: string; name: string; role: string }) => (
@@ -456,11 +447,11 @@ const Unrejectable = () => {
           {/* Two columns on a desktop; on a phone they stack, Juan first. */}
           <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 400px), 1fr))', gap: '28px' }}>
             <div>
-              <JuanVideo />
+              <MemberVideo id={JUAN_VIDEO_ID} title="Juan Viotti on what he got from Unrejectable" poster="juan-video-poster.png" posterWidth={720} posterHeight={720} />
               <MemberCaption portrait="juan.png" name="Juan Viotti" role="FOUNDER AT SOURCEMETA" />
             </div>
             <div>
-              <SamirVideo />
+              <MemberVideo id={SAMIR_VIDEO_ID} title="Samir Amzani on Unrejectable" poster="samir-amzani-poster.jpg" posterWidth={1280} posterHeight={720} />
               <MemberCaption portrait="samir.png" name="Samir Amzani" role="SR. TECH STAFF AT APIDECK" />
             </div>
           </div>
