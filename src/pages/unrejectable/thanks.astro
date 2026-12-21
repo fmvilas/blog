@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import UnrejectableThanks from '../../views/UnrejectableThanks';
+import { FONTS_URL } from '../../lib/unrejectableArcade';
+
+// The Commune form "Unrejectable website" redirects here after someone confirms their email.
+---
+
+<BaseLayout
+  title="Thank you — Unrejectable"
+  description="You're on the list. I'll write to you when seats open for the next Unrejectable cohort."
+  ogImage="/static/images/opengraph-unrejectable.png"
+  canonicalPath="/unrejectable/thanks"
+  noindex
+>
+  <link slot="head" rel="preconnect" href="https://fonts.googleapis.com" />
+  <link slot="head" rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link slot="head" rel="stylesheet" href={FONTS_URL} />
+  <!-- Nothing on this page is interactive, so it ships as plain HTML with no client directive. -->
+  <UnrejectableThanks />
+</BaseLayout>

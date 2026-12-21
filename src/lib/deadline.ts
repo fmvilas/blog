@@ -10,13 +10,15 @@ export const ENROLLMENT_CLOSES = new Date('2027-01-10T23:59:59+01:00');
 export const CLOSES_LONG = 'January 10';
 export const CLOSES_SHORT = 'Jan 10';
 export const STARTS_LONG = 'January 11';
+export const STARTS_SHORT = 'Jan 11';
 
 /**
  * Keep PRICE in step with the Kit product. Update SEATS_LEFT by hand as people
- * join.
+ * join. SEATS_TOTAL is the group size, which the seat row on /unrejectable draws.
  */
 export const PRICE = '€799';
-export const SEATS_LEFT = 6;
+export const SEATS_TOTAL = 6;
+export const SEATS_LEFT = 4;
 export const SEATS_LEFT_LABEL = `${SEATS_LEFT} ${SEATS_LEFT === 1 ? 'seat' : 'seats'} left`;
 
 /** Whole days remaining: 7 a week out, 0 on the final day, negative once shut. */

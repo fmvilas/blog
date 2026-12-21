@@ -1,9 +1,9 @@
 /**
  * Shared design tokens + primitives for everything under the Unrejectable brand.
  *
- * Reference implementation is src/views/Unrejectable.tsx — zinc-950 ground,
- * neon yellow accent, hairline card grids, heavy display type. This module
- * exists so /free/1/* doesn't drift away from it.
+ * This is the look /unrejectable had before the pixel-arcade redesign
+ * (src/lib/unrejectableArcade.ts): zinc-950 ground, neon yellow accent,
+ * hairline card grids, heavy display type. /free/1/* still uses it.
  *
  * Injected via <style dangerouslySetInnerHTML> to match the pattern already
  * used across the views in this project. Everything is scoped under `.u`.
