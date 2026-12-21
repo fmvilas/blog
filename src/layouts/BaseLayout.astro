@@ -8,6 +8,8 @@ interface Props {
   ogType?: string;
   keywords?: string;
   canonicalPath?: string;
+  /** Keep the page out of search results, e.g. a thank-you page. */
+  noindex?: boolean;
 }
 
 const {
@@ -17,6 +19,7 @@ const {
   ogType = 'website',
   keywords,
   canonicalPath = Astro.url.pathname,
+  noindex = false,
 } = Astro.props;
 
 const siteUrl = 'https://www.fmvilas.me';
@@ -35,7 +38,7 @@ const GA_ID = 'G-BXMJWVVSG3';
     <title>{title}</title>
     <meta name="description" content={description} />
     {keywords && <meta name="keywords" content={keywords} />}
-    <meta name="robots" content="follow, index" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'follow, index'} />
 
     <!-- Open Graph -->
     <meta property="og:url" content={canonical} />
